@@ -1,0 +1,183 @@
+import React from "react";
+import { SafeAreaView, Image, ImageBackground } from "react-native";
+import {
+  FontAwesome,
+  MaterialIcons,
+  FontAwesome5,
+} from "react-native-vector-icons";
+import {
+  createDrawerNavigator,
+  DrawerItemList,
+} from "@react-navigation/drawer";
+import MainStackNavigator from "./StackNavigator";
+import Profile from "../DrawerItems/Profile";
+import Registration from "../DrawerItems/Registration";
+import Results from "../DrawerItems/Results";
+import Fees from "../DrawerItems/Fees";
+import Notification from "../DrawerItems/Notification";
+import CourseMaterial from "../DrawerItems/Course_Material";
+import settings from "../DrawerItems/settings";
+import Help_feedback from "../DrawerItems/Help_feedback";
+import { useTheme, useThemeUpdate } from "../hooks/ThemeContext";
+
+const Drawer = createDrawerNavigator();
+
+const DrawerNavigator = () => {
+  const DarkTheme = useTheme();
+
+  const themeStyles = {
+    backgroundColor: DarkTheme ? "#121212" : "#fff",
+    txtColor: "#fff",
+    icon: "#fff",
+  };
+  return (
+    <Drawer.Navigator
+      drawerContent={(props) => {
+        return ( 
+          <SafeAreaView>
+            <ImageBackground
+              source={require("../assets/img/uenr.jpg")}
+              style={{
+                height: 150,
+                width: 280,
+                alignItems: "flex-start",
+                justifyContent: "center",
+                backgroundColor: "cyan",
+              }}
+            >
+              
+            </ImageBackground>
+            <DrawerItemList {...props} />
+          </SafeAreaView>
+        );
+      }}
+    >
+      <Drawer.Screen
+        name="Home"
+        component={MainStackNavigator}
+        options={{
+          headerShown: false,
+          drawerIcon: () => (
+            <FontAwesome
+              name="home"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Profile"
+        component={Profile}
+        options={{
+          headerShown: true,
+          drawerIcon: () => (
+            <FontAwesome
+              name="user"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Registration"
+        component={Registration}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome5
+              name="file-invoice"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Results"
+        component={Results}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome
+              name="check-square"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+  
+
+      <Drawer.Screen
+        name="Fees"
+        component={Fees}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome
+              name="money"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Notifications"
+        component={Notification}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome
+              name="bell"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+
+      <Drawer.Screen
+        name="Course Materials"
+        component={CourseMaterial}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome
+              name="file-text"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+
+      <Drawer.Screen
+        name="Settings"
+        component={settings}
+        options={{
+          drawerIcon: () => (
+            <FontAwesome
+              name="cog"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+
+      <Drawer.Screen
+        name="Help & Feedback"
+        component={Help_feedback}
+        options={{
+          drawerIcon: () => (
+            <MaterialIcons
+              name="help-center"
+              size={25}
+              color={DarkTheme ? themeStyles.icon : "#fff"}
+            />
+          ),
+        }}
+      />
+    </Drawer.Navigator>
+  );
+};
+
+export default DrawerNavigator;

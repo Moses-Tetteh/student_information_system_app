@@ -1,0 +1,34 @@
+[
+    {
+        "fileload": "http://127.0.0.1:8000/media/courses/drrf.pdf",
+        "program": {
+            "id": 1,
+            "department": "cs",
+            "name": "COMP SCIENCE"
+        },
+        "course": {
+            "id": 1,
+            "code": "INFT202",
+            "title": "Digital Electronics",
+            "lecturer": "Dr",
+            "hours": "3",
+            "program": 2
+        }
+    },
+    {
+        "fileload": "http://127.0.0.1:8000/media/courses/18-COURSE-BUNDLE-SEO-ToolsThemes-rs.-199-fci7l3.pdf",
+        "program": {
+            "id": 1,
+            "department": "cs",
+            "name": "COMP SCIENCE"
+        },
+        "course": {
+            "id": 2,
+            "code": "COMP205",
+            "title": "Operating System",
+            "lecturer": "Pipes",
+            "hours": "2",
+            "program": 2
+        }
+    }
+]
